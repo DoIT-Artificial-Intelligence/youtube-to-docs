@@ -76,7 +76,8 @@ def process_video(
             (e.g., 'gemini-3.8-flash-lite-tts-Kore', 'gcp-chirp3-Kore',
             'aws-polly-Ruth').
         infographic_model: The image model to use for generating an infographic
-            (e.g., 'gemini-nano-banana-2.1', 'gemini-3-pro-image',
+            (e.g., 'gemini-nano-banana-3', 'gemini-nano-banana-2.1',
+            'gemini-3-pro-image',
             'foundry-gpt-image-2.5-sunburst' or 'mai-image-2.7', which needs
             AZURE_IMAGE_ENDPOINT and AZURE_IMAGE_API_KEY). Can be a
             comma-separated list to generate one infographic per model.

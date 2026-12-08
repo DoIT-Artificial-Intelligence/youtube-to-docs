@@ -56,6 +56,11 @@ How long each image model takes to draw an infographic from the same summary, an
 </figure>
 
 <figure markdown>
+<a href="../assets/infographics/gemini-nano-banana-3.webp"><img src="../assets/infographics/gemini-nano-banana-3.webp" alt="Infographic titled Joint Committee on Cybersecurity, IT, and Biotechnology: Maryland AI Governance and Implementation Summary (MJM Committee Session, October 1, 2025, Co-Chairs Senator Katie Fry Hester and Delegate Ann Kaiser). Four panels cover the Federal AI Landscape (NCSL), Maryland's AI Roadmap and SB 818 (4-tier risk matrix, ~100 agency AI use cases, 1 in 4 state workforce using Gemini, 1.6M+ Maryland Benefits chatbot users, +300% Community of Practice growth to ~700 members), Maryland Agency Spotlight (DBM, MHBE 1.3M+ queries, DSCI), and Out-of-State Best Practices and Tech (Denver Sunny 311 Bot with 72 languages, 40% of 311 volume and ~90% satisfaction; Oregon Eligibot; Google Public Sector)." loading="lazy" /></a>
+<figcaption><code>gemini-nano-banana-3</code>: Crisp 4-column layout at 5440 × 3060 with no garbled text or spelling errors found.</figcaption>
+</figure>
+
+<figure markdown>
 <a href="../assets/infographics/gemini-nano-banana-2.1.webp"><img src="../assets/infographics/gemini-nano-banana-2.1.webp" alt="Infographic titled MJM Committee Session, 10/1/2025 #1: Artificial Intelligence (AI) in Maryland State Government, on a dark teal background. Large figures read 1 in 4 state employees using enterprise AI, 100+ agency use cases and 700+ community of practice members, alongside panels on the federal AI action plan, Maryland agencies, national best practices and committee Q&A." loading="lazy" /></a>
 <figcaption><code>gemini-nano-banana-2.1</code>: Bold, large headline numbers that stay readable as a thumbnail.</figcaption>
 </figure>

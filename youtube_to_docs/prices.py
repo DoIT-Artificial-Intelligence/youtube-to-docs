@@ -198,6 +198,14 @@ PRICES = {
             "input_cached": None,
         },
         {
+            "id": "gemini-nano-banana-3",
+            "vendor": "google",
+            "name": "Gemini Nano Banana 3",
+            "input": 1.5,
+            "output": 30.0,
+            "input_cached": None,
+        },
+        {
             "id": "gemini-nano-banana-2.1",
             "vendor": "google",
             "name": "Gemini Nano Banana 2.1",
@@ -346,6 +354,7 @@ PRICES = {
         "anthropic-5-fable": "claude-fable-5.2",
         "anthrophic-5-fable": "claude-fable-5.2",
         "nano-banana-2-lite": "gemini-3.1-flash-lite-image",
+        "nano-banana-3": "gemini-nano-banana-3",
         "nano-banana-2.1": "gemini-nano-banana-2.1",
         "gemini-3.1-flash-image": "gemini-nano-banana-2.1",
         "gemini-3.1-flash-lite": "gemini-3.5-flash-lite",
