@@ -555,6 +555,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#speech-to-text-asr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Speech-to-text (ASR)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#summaries" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -638,6 +649,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#speech-to-text-asr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Speech-to-text (ASR)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#summaries" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -680,6 +702,80 @@
 
 
 <h1 id="performance">Performance</h1>
+<h2 id="speech-to-text-asr">Speech-to-text (ASR)</h2>
+<p>Word Error Rate (WER), speed, and cost across the speech-to-text models supported by <code>-t</code>. The test uses the <a href="https://huggingface.co/datasets/distil-whisper/tedlium-long-form"><code>distil-whisper/tedlium-long-form</code></a> test split on Hugging Face: 11 full TED talks totaling 2.47 hours (8,905 seconds) of audio.</p>
+<ul>
+<li><strong>WER</strong> is corpus-level Word Error Rate across all 11 talks using Open ASR Leaderboard normalization (<code>whisper-normalizer</code> + <code>jiwer</code>). Lower is better.</li>
+<li><strong>Time</strong> is total wall-clock time across all 11 talks (including local FLAC conversion and API upload/polling). <em>failed</em> means the call failed or the provider wasn't configured (e.g. expired AWS SSO token).</li>
+<li><strong>Speed (RTFx)</strong> is total audio duration divided by wall-clock time. Higher is faster.</li>
+<li><strong>Cost</strong> is in USD, from the token/minute counts and the prices on the <a href="../pricing/">Pricing</a> page. Self-hosted models show <code>$0.000</code> (hourly GPU VM cost rather than per-minute API pricing): <code>cohere-transcribe-2.0</code> was measured via vLLM on 1× NVIDIA A100 40 GB (GCP <code>a2-highgpu-1g</code>) and <code>nvidia-nemotron-3.5-transcribe</code> on 1× NVIDIA RTX PRO 6000 Blackwell 96 GB (GCP <code>g4-standard-48</code>). <code>nvidia-parakeet-tdt-0.6b-v2</code> is hosted free on <code>build.nvidia.com</code>.</li>
+</ul>
+<p>To re-run it, see <a href="https://github.com/DoIT-Artificial-Intelligence/youtube-to-docs/tree/main/scripts/performance"><code>scripts/performance</code></a>.</p>
+<div class="ytd-perf">
+<p>Measured on 2026-12-08.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">WER</th>
+<th style="text-align: right;">Time</th>
+<th style="text-align: right;">Speed (RTFx)</th>
+<th style="text-align: right;">Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>cohere-transcribe-2.0</code></td>
+<td style="text-align: right;">1.94%</td>
+<td style="text-align: right;">47.5 s</td>
+<td style="text-align: right;">188×</td>
+<td style="text-align: right;">$0.000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mai-transcribe-2</code></td>
+<td style="text-align: right;">2.02%</td>
+<td style="text-align: right;">44.9 s</td>
+<td style="text-align: right;">198×</td>
+<td style="text-align: right;">$1.34</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mai-transcribe-2.5</code></td>
+<td style="text-align: right;">2.11%</td>
+<td style="text-align: right;">43.4 s</td>
+<td style="text-align: right;">205×</td>
+<td style="text-align: right;">$0.25</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>aws-transcribe</code></td>
+<td style="text-align: right;">2.28%</td>
+<td style="text-align: right;">196.1 s</td>
+<td style="text-align: right;">45×</td>
+<td style="text-align: right;">$3.56</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gemini-3.5-transcribe</code></td>
+<td style="text-align: right;">2.41%</td>
+<td style="text-align: right;">330.1 s</td>
+<td style="text-align: right;">27×</td>
+<td style="text-align: right;">$0.83</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nvidia-nemotron-3.5-transcribe</code></td>
+<td style="text-align: right;">3.01%</td>
+<td style="text-align: right;">247.3 s</td>
+<td style="text-align: right;">36×</td>
+<td style="text-align: right;">$0.000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nvidia-parakeet-tdt-0.6b-v2</code></td>
+<td style="text-align: right;">4.05%</td>
+<td style="text-align: right;">108.7 s</td>
+<td style="text-align: right;">82×</td>
+<td style="text-align: right;">$0.000</td>
+</tr>
+</tbody>
+</table>
+</div>
 <h2 id="summaries">Summaries</h2>
 <p>How long each model takes to summarize the same transcript, and what it costs. The test uses the YouTube transcript of <a href="https://www.youtube.com/watch?v=atmGAHYpf_c">atmGAHYpf_c</a>, about 38,000 input tokens. Claude models count tokens differently, so they report more input tokens for the same text.</p>
 <ul>
@@ -879,7 +975,7 @@
 <li><strong>Size</strong> is the width and height of the image in pixels. <code>gemini-3.1-flash-lite-image</code> only supports 1K.</li>
 </ul>
 <div class="ytd-perf">
-<p>Measured on 2026-10-19, 2026-11-25.</p>
+<p>Measured on 2026-10-19, 2026-11-25, 2026-12-08.</p>
 <table>
 <thead>
 <tr>
@@ -915,6 +1011,12 @@
 <td style="text-align: right;">5504 × 3072</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>gemini-nano-banana-3</code></td>
+<td style="text-align: right;">51.4 s</td>
+<td style="text-align: right;">$0.31</td>
+<td style="text-align: right;">5440 × 3060</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>foundry-gpt-image-2.5-flare</code></td>
 <td style="text-align: right;">65.8 s</td>
 <td style="text-align: right;">$0.40</td>
@@ -929,11 +1031,15 @@
 </tbody>
 </table>
 </div>
-<p><code>foundry-gpt-image-2.5-sunburst</code> is the default for <code>-i</code>. <code>gemini-3-pro-image</code> was the only model with no text errors on both videos we compared (this one and a 3h49m hearing). Image models can still misspell words, so check the text before you publish an infographic. Select an image to open the preview at full width.</p>
+<p><code>gemini-nano-banana-3</code> is the default for <code>-i</code>. Both <code>gemini-nano-banana-3</code> and <code>gemini-3-pro-image</code> produced crisp layouts with no text errors on this video. Image models can still misspell words, so check the text before you publish an infographic. Select an image to open the preview at full width.</p>
 <div class="ytd-gallery">
 <figure>
 <p><a href="../assets/infographics/gemini-3-pro-image.webp"><img src="../assets/infographics/gemini-3-pro-image.webp" alt="Infographic titled MJM Committee Session Summary: AI in Maryland State Government (10/1/2025 #1), naming co-chairs Senator Katie Fry Hester and Delegate Ann Kaiser. Panels cover the federal overview from NCSL, a Maryland DoIT update (responsible AI policy, 1 in 4 employees using enterprise AI, 100+ agency use cases), state agency chatbots, national best practices from Denver, Oregon and Google Public Sector, and committee Q&A themes on data, bias and cost savings." loading="lazy" /></a></p>
 <figcaption><code>gemini-3-pro-image</code>: Clear 16:9 layout with no text errors found.</figcaption>
+</figure>
+<figure>
+<p><a href="../assets/infographics/gemini-nano-banana-3.webp"><img src="../assets/infographics/gemini-nano-banana-3.webp" alt="Infographic titled Joint Committee on Cybersecurity, IT, and Biotechnology: Maryland AI Governance and Implementation Summary (MJM Committee Session, October 1, 2025, Co-Chairs Senator Katie Fry Hester and Delegate Ann Kaiser). Four panels cover the Federal AI Landscape (NCSL), Maryland's AI Roadmap and SB 818 (4-tier risk matrix, ~100 agency AI use cases, 1 in 4 state workforce using Gemini, 1.6M+ Maryland Benefits chatbot users, +300% Community of Practice growth to ~700 members), Maryland Agency Spotlight (DBM, MHBE 1.3M+ queries, DSCI), and Out-of-State Best Practices and Tech (Denver Sunny 311 Bot with 72 languages, 40% of 311 volume and ~90% satisfaction; Oregon Eligibot; Google Public Sector)." loading="lazy" /></a></p>
+<figcaption><code>gemini-nano-banana-3</code>: Default for <code>-i</code>. Crisp 4-column layout at 5440 × 3060 with no garbled text or spelling errors found.</figcaption>
 </figure>
 <figure>
 <p><a href="../assets/infographics/gemini-nano-banana-2.1.webp"><img src="../assets/infographics/gemini-nano-banana-2.1.webp" alt="Infographic titled MJM Committee Session, 10/1/2025 #1: Artificial Intelligence (AI) in Maryland State Government, on a dark teal background. Large figures read 1 in 4 state employees using enterprise AI, 100+ agency use cases and 700+ community of practice members, alongside panels on the federal AI action plan, Maryland agencies, national best practices and committee Q&A." loading="lazy" /></a></p>
@@ -949,7 +1055,7 @@
 </figure>
 <figure>
 <p><a href="../assets/infographics/foundry-gpt-image-2.5-sunburst.webp"><img src="../assets/infographics/foundry-gpt-image-2.5-sunburst.webp" alt="Infographic titled MJM Committee Session, 10/1/2025 #1, with a Maryland flag and State House banner. Colored columns cover the federal overview, Maryland DoIT update, state agency implementations and other states' examples, with call-out figures such as 40% of 311 interactions, 90% customer satisfaction and 26 FTE saved per month, and a closing panel reading Smarter tools. Stronger services. A brighter Maryland." loading="lazy" /></a></p>
-<figcaption><code>foundry-gpt-image-2.5-sunburst</code>: Default for <code>-i</code>. The most polished, poster-like design, but with several misspellings.</figcaption>
+<figcaption><code>foundry-gpt-image-2.5-sunburst</code>: Polished, poster-like design, but with several misspellings.</figcaption>
 </figure>
 <figure>
 <p><a href="../assets/infographics/mai-image-2.7.webp"><img src="../assets/infographics/mai-image-2.7.webp" alt="Infographic titled MJM Committee Session, 10/1/2025 #1: AI in Maryland Government: Better Service, Stronger Guardrails, Smarter Future. Panels cover the meeting overview, Maryland's AI strategy with 25% of employees using AI, upskilling, the federal perspective from NCSL, agency deep dives (DBM, MHBE, DSCI), national best practices from Denver and Oregon, Google Public Sector, results such as 1.3M+ MHBE queries and 125,000+ Medicaid documents verified, committee Q&amp;A themes and a statewide 311 vision." loading="lazy" /></a></p>

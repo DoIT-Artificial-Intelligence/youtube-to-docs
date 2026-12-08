@@ -1120,7 +1120,7 @@
 <p><code>-t</code> / <code>--transcript</code> chooses where the words come from:</p>
 <ul>
 <li><strong>YouTube</strong> (when <code>-t</code> is omitted): the video's existing captions, either uploaded or automatic. Automatic captions come from speech recognition, so they can contain errors, and they aren't always available straight away.</li>
-<li><strong>Speech-to-text</strong>: a bare <code>-t</code> (defaults to <code>mai-transcribe-2</code>) or an AI model name (e.g. <code>mai-transcribe-2</code>, <code>gemini-3.5-transcribe</code>, <code>gcp-chirp3</code>, <code>aws-transcribe</code>, <code>nvidia-parakeet-tdt-0.6b-v2</code>, <code>nvidia-nemotron-3.5-transcribe</code>) downloads the audio with <code>yt-dlp</code> and transcribes it again.</li>
+<li><strong>Speech-to-text</strong>: a bare <code>-t</code> (defaults to <code>mai-transcribe-2.5</code>) or an AI model name (e.g. <code>mai-transcribe-2.5</code>, <code>gemini-3.5-transcribe</code>, <code>aws-transcribe</code>, <code>nvidia-parakeet-tdt-0.6b-v2</code>, <code>nvidia-nemotron-3.5-transcribe</code>, <code>cohere-transcribe-2.0</code>) downloads the audio with <code>yt-dlp</code> and transcribes it again.</li>
 </ul>
 <p>Both give a plain-text transcript and an <code>.srt</code> file with timings. The SRT is used later to put timestamps on the Q&amp;A and to make corrected captions.</p>
 <details class="info">
@@ -1128,11 +1128,11 @@
 <ul>
 <li><code>gemini-3.5-transcribe</code> is Google's dedicated speech-to-text model. It's called with a transcription config that asks for word timestamps and speaker diarization, so the SRT is built from real word offsets rather than times the model guessed, with <code>[Speaker N]</code> labels on speaker changes. Audio over 15 MB is uploaded with the Gemini Files API and deleted afterwards. The API reports audio input tokens but not transcript output tokens, so the STT cost column covers the input side only.</li>
 <li>Other Gemini models (e.g. <code>gemini-3.5-flash-lite</code>) can be prompted to transcribe too.</li>
-<li><code>gcp-</code> models (Cloud Speech-to-Text V2) need <code>GOOGLE_CLOUD_PROJECT</code>; <code>YTD_GCS_BUCKET_NAME</code> is recommended.</li>
 <li><code>aws-transcribe</code> needs <code>YTD_S3_BUCKET_NAME</code>.</li>
 <li><code>nvidia-parakeet-tdt-0.6b-v2</code> is NVIDIA's open Parakeet model, hosted free at <a href="https://build.nvidia.com/nvidia/parakeet-tdt-0_6b-v2">build.nvidia.com</a>. It needs <code>NVIDIA_API_KEY</code> and the <code>nvidia</code> extra. It's English only and fast: the audio is sent in one request, with no bucket, and the SRT is built from word timestamps. It doesn't label speakers.</li>
 <li><code>nvidia-nemotron-3.5-transcribe</code> is NVIDIA's open Nemotron 3.5 Transcribe model. NVIDIA doesn't host it, so it runs on your own GPU (80 GB for full precision) behind a vLLM server: see <a href="../scripts/nemotron_transcribe/README.md">Running Nemotron 3.5 Transcribe</a>. It gives word timestamps and <code>[Speaker N]</code> labels in 40 languages. Before downloading anything, it checks the GPU, unless <code>NEMOTRON_TRANSCRIBE_URL</code> points at a server elsewhere, and that the server is up.</li>
-<li><code>mai-transcribe-2</code> is Microsoft's MAI-Transcribe model on the Azure Speech fast transcription API. It needs <code>AZURE_TRANSCRIPTION_ENDPOINT</code> and <code>AZURE_TRANSCRIPTION_API_KEY</code>. Like <code>gemini-3.5-transcribe</code>, it's asked for word timestamps and speaker diarization, so the SRT has real word offsets and <code>[Speaker N]</code> labels. The transcript is verbatim, with fillers such as "um" kept. The audio is sent as FLAC in 30-minute chunks, with no bucket. Speakers are numbered separately in each chunk, so the same person can get two numbers in a recording over 30 minutes. It costs $0.54 an hour of audio.</li>
+<li><code>cohere-transcribe-2.0</code> is Cohere's open 2B speech-to-text model (Apache 2.0). It runs on your own GPU (12 GB+) behind a vLLM server: see <a href="../scripts/cohere_transcribe/README.md">Running Cohere Transcribe 2.0</a>. It gives word timestamps in 14 languages (no speaker labels). Before downloading anything, it checks the GPU, unless <code>COHERE_TRANSCRIBE_URL</code> points at a server elsewhere, and that the server is up.</li>
+<li><code>mai-transcribe-2.5</code> is Microsoft's MAI-Transcribe model on the Azure Speech fast transcription API. It needs <code>AZURE_TRANSCRIPTION_ENDPOINT</code> and <code>AZURE_TRANSCRIPTION_API_KEY</code>. Like <code>gemini-3.5-transcribe</code>, it's asked for word timestamps and speaker diarization, so the SRT has real word offsets and <code>[Speaker N]</code> labels. The transcript is verbatim, with fillers such as "um" kept. The audio is sent as FLAC in 30-minute chunks, with no bucket. Speakers are numbered separately in each chunk, so the same person can get two numbers in a recording over 30 minutes. It costs $0.10 an hour of audio.</li>
 <li>With an AI transcript, a second summary is also written from the YouTube transcript for comparison. <code>--no-youtube-summary</code> skips it.</li>
 </ul>
 </details>
@@ -1260,7 +1260,7 @@
 <tr>
 <td style="text-align: left;"><code>gcp-pro</code></td>
 <td style="text-align: left;"><code>gemini-4-carbon</code></td>
-<td style="text-align: left;"><code>gcp-chirp3</code></td>
+<td style="text-align: left;"><code>gemini-3.5-transcribe</code></td>
 <td style="text-align: left;"><code>gemini-3-pro-image</code></td>
 <td style="text-align: left;"><code>gcp-chirp3</code></td>
 </tr>
@@ -1293,7 +1293,7 @@
 <tr>
 <td style="text-align: left;"><code>-i</code> / <code>--infographic</code></td>
 <td style="text-align: left;">One infographic per summary, in <code>infographic-files/</code></td>
-<td style="text-align: left;">Azure Foundry GPT Image 2.5 (<code>foundry-gpt-image-2.5-sunburst</code> for a bare <code>-i</code>, <code>foundry-gpt-image-2.5-flare</code>) , Gemini (<code>gemini-3-pro-image</code>, <code>gemini-nano-banana-2.1</code>, <code>gemini-3.1-flash-lite-image</code>) or Microsoft MAI-Image (<code>mai-image-2.7</code>, 2720 × 1520). 16:9 landscape at the model's highest resolution, so it works as a thumbnail. The prompt (video title and summary) is saved in <code>infographic-prompts/</code>.</td>
+<td style="text-align: left;">Gemini (<code>gemini-nano-banana-3</code> for a bare <code>-i</code>, <code>gemini-3-pro-image</code>, <code>gemini-nano-banana-2.1</code>, <code>gemini-3.1-flash-lite-image</code>), Azure Foundry GPT Image 2.5 (<code>foundry-gpt-image-2.5-sunburst</code>, <code>foundry-gpt-image-2.5-flare</code>), or Microsoft MAI-Image (<code>mai-image-2.7</code>, 2720 × 1520). 16:9 landscape at the model's highest resolution, so it works as a thumbnail. The prompt (video title and summary) is saved in <code>infographic-prompts/</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--alt-text-model</code></td>
@@ -1323,7 +1323,7 @@
 </ol>
 <p>File names end in <code>({model}-{language})</code>, e.g. <code>(gcp-translate-es)</code>, to show how they were translated. CSV columns use the shorter <code>(es)</code>.</p>
 <h2 id="5-accessibility">5. Accessibility</h2>
-<p><code>-cc</code> / <code>--corrected-captions</code> makes the original video accessible under WCAG 2.1 Level AA and Section 508. Without a value it uses <code>gemini-4-carbon-mai-transcribe-2</code>: the audio is transcribed with <code>mai-transcribe-2</code> (unless <code>-t</code> is set) and the captions are corrected with <code>gemini-4-carbon</code>. The format is <code>{model}</code> or <code>{model}-{source}</code>, e.g. <code>gemini-4-carbon-youtube</code>.</p>
+<p><code>-cc</code> / <code>--corrected-captions</code> makes the original video accessible under WCAG 2.1 Level AA and Section 508. Without a value it uses <code>gemini-4-carbon-mai-transcribe-2.5</code>: the audio is transcribed with <code>mai-transcribe-2.5</code> (unless <code>-t</code> is set) and the captions are corrected with <code>gemini-4-carbon</code>. The format is <code>{model}</code> or <code>{model}-{source}</code>, e.g. <code>gemini-4-carbon-youtube</code>.</p>
 <p><strong>Captions</strong> (SRT in <code>srt-files/</code>, a plain-text transcript in <code>transcript-files/</code>, and WebVTT in <code>vtt-files/</code>):</p>
 <ol>
 <li><strong>Timing.</strong> The source SRT is aligned word by word with a second transcript of the same audio (YouTube's captions, or the STT transcript when correcting YouTube's), and cues with broken timestamps, or out of sync with the second transcript, are re-timed.</li>
