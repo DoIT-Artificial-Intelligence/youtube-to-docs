@@ -357,13 +357,13 @@ class TestTranscribeGeminiChunking(unittest.TestCase):
 
 
 class TestMinutePseudoTokens(unittest.TestCase):
-    def test_chirp_cost_matches_per_minute_price(self):
-        """60 minutes of Chirp 3 at $0.016/minute costs $0.96."""
+    def test_aws_transcribe_cost_matches_per_minute_price(self):
+        """60 minutes of AWS Transcribe at $0.024/minute costs $1.44."""
         tokens = llms.minute_pseudo_tokens(3600)
-        input_price, output_price = llms.get_model_pricing("gcp-chirp3")
+        input_price, output_price = llms.get_model_pricing("aws-transcribe")
         assert input_price is not None and output_price is not None
         cost = tokens / 1_000_000 * input_price + tokens / 1_000_000 * output_price
-        self.assertAlmostEqual(cost, 0.96, places=3)
+        self.assertAlmostEqual(cost, 1.44, places=3)
         self.assertEqual(llms.minute_pseudo_tokens(None), 0)
 
 

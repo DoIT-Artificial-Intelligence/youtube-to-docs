@@ -1,5 +1,5 @@
 """
-Microsoft MAI-Transcribe-2 (`-t mai-transcribe-2`).
+Microsoft MAI-Transcribe (`-t mai-transcribe-2.5`).
 
 MAI-Transcribe is Microsoft AI's speech-to-text model, served by the Azure
 Speech fast transcription API ("enhanced mode") on a Foundry resource. Like
@@ -35,7 +35,7 @@ MAI_TRANSCRIBE_TIMEOUT_SECONDS = (30, 15 * 60)
 
 
 def is_mai_transcribe_model(model_name: str) -> bool:
-    """True for Microsoft MAI-Transcribe models (e.g. `mai-transcribe-2`)."""
+    """True for Microsoft MAI-Transcribe models (e.g. `mai-transcribe-2.5`)."""
     return model_name.startswith(MAI_TRANSCRIBE_PREFIX)
 
 

@@ -1,15 +1,12 @@
 """
-Regression test for --corrected-captions (GCP Chirp 3 source).
+Regression test for --corrected-captions (Gemini Transcribe STT source).
 
-Transcribes with GCP Chirp 3 (`-t gcp-chirp3`) and corrects that SRT in
-the same run with `-cc {model}-gcp-chirp3`, using the YouTube captions as
-the second transcript. Chirp 3 has no diarization, so speaker changes
-come from the YouTube `>>` marks, the video and the content.
+Transcribes with Gemini 3.5 Transcribe (`-t gemini-3.5-transcribe`) and
+corrects that SRT in the same run with `-cc {model}-gemini-3.5-transcribe`,
+using the YouTube captions as the second transcript.
 
 Requires:
-    GOOGLE_CLOUD_PROJECT  — GCP project ID
-    GEMINI_API_KEY        — for the correction model
-    YTD_GCS_BUCKET_NAME   — recommended for GCP STT temp storage
+    GEMINI_API_KEY        — for transcription and correction
 
 Run with:
     uv run --extra all python scripts/regression/regression_cc_stt.py
@@ -33,10 +30,10 @@ from regression_core import (
 
 
 def main() -> None:
-    print("=== Regression: --corrected-captions (GCP Chirp 3 source) ===\n")
+    print("=== Regression: --corrected-captions (Gemini Transcribe source) ===\n")
 
-    if "GOOGLE_CLOUD_PROJECT" not in os.environ:
-        print("ERROR: GOOGLE_CLOUD_PROJECT is required for GCP Chirp 3 STT.")
+    if "GEMINI_API_KEY" not in os.environ:
+        print("ERROR: GEMINI_API_KEY is required.")
         sys.exit(1)
 
     clear_artifacts()
@@ -51,14 +48,16 @@ def main() -> None:
     out = os.path.join(ARTIFACTS_DIR, "regression_cc_stt.csv")
     run_regression(
         model=None,
-        transcript_model="gcp-chirp3",
+        transcript_model="gemini-3.5-transcribe",
         infographic_model=None,
         tts_model=None,
         no_youtube_summary=True,
         output_target=out,
-        corrected_captions=f"{model}-gcp-chirp3",
+        corrected_captions=f"{model}-gemini-3.5-transcribe",
     )
-    verify_corrected_captions(out, f"Corrected Captions File {model} from gcp-chirp3")
+    verify_corrected_captions(
+        out, f"Corrected Captions File {model} from gemini-3.5-transcribe"
+    )
     print("\n=== SUCCESS ===")
 
 

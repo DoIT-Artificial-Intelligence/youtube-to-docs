@@ -34,6 +34,18 @@ def _size(size: str | None) -> str:
     return size.replace("x", " × ") if size else "–"
 
 
+def _wer(wer: float, seconds: float) -> str:
+    if seconds == FAILED_TIME or wer == FAILED_TIME:
+        return "failed"
+    return f"{wer * 100:.2f}%"
+
+
+def _rtfx(rtfx: float, seconds: float) -> str:
+    if seconds == FAILED_TIME or not rtfx:
+        return "–"
+    return f"{rtfx:.0f}×" if rtfx >= 10 else f"{rtfx:.1f}×"
+
+
 def _write(path: str, df: pl.DataFrame, headers: list[str], rows: list[list[str]]):
     dates = sorted({str(d) for d in df["date (today)"].to_list()})
     with open(path, "w") as f:
@@ -73,6 +85,20 @@ def write_infographic_table(df: pl.DataFrame, path: str) -> None:
     _write(path, df, ["Model", "Time", "Cost", "Size (pixels)"], rows)
 
 
+def write_asr_table(df: pl.DataFrame, path: str) -> None:
+    rows = [
+        [
+            f"`{r['model']}`",
+            _wer(r["wer"], r["time (seconds)"]),
+            _time(r["time (seconds)"]),
+            _rtfx(r["rtfx"], r["time (seconds)"]),
+            _cost(r["total_cost"], r["time (seconds)"]),
+        ]
+        for r in df.iter_rows(named=True)
+    ]
+    _write(path, df, ["Model", "WER", "Time", "Speed (RTFx)", "Cost"], rows)
+
+
 if __name__ == "__main__":
     write_summary_table(
         pl.read_csv(os.path.join(DOCS_ASSETS_DIR, "time_to_summarize.csv")),
@@ -82,3 +108,9 @@ if __name__ == "__main__":
         pl.read_csv(os.path.join(DOCS_ASSETS_DIR, "time_to_infographic.csv")),
         os.path.join(DOCS_ASSETS_DIR, "time_to_infographic.md"),
     )
+    asr_csv = os.path.join(DOCS_ASSETS_DIR, "asr_wer.csv")
+    if os.path.exists(asr_csv):
+        write_asr_table(
+            pl.read_csv(asr_csv),
+            os.path.join(DOCS_ASSETS_DIR, "asr_wer.md"),
+        )

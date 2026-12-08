@@ -23,8 +23,6 @@ This directory contains regression tests for the `youtube-to-docs` tool.
 
 ### Speech-to-Text (STT)
 
-- **[regression_gcp_stt.py](regression_gcp_stt.py)**: Tests GCP Speech-to-Text V2 (`gcp-chirp3`) integration. Requires `GOOGLE_CLOUD_PROJECT` and optional `YTD_GCS_BUCKET_NAME` env vars.
-- **[regression_gcp_stt_long.py](regression_gcp_stt_long.py)**: Same as above but for a longer video.
 - **[regression_aws_transcribe.py](regression_aws_transcribe.py)**: Tests AWS Transcribe STT integration.
 
 ### Text-to-Speech (TTS)
@@ -52,7 +50,7 @@ This directory contains regression tests for the `youtube-to-docs` tool.
 
 These scripts test the complete WCAG 2.1 Level AA / Section 508 corrected SRT. Each checks the output has named speakers, no `[Speaker N]` labels, lines of at most 42 characters and no overlapping cues. The YouTube and Chirp 3 scripts accept a `CC_MODEL` env var to override the correction model (default: best available from `check_cloud_stack`).
 
-- **[regression_cc_default.py](regression_cc_default.py)**: Bare `-cc`: transcribes with `mai-transcribe-2`, reads on-screen context from the video and corrects with `gemini-4-carbon`. Requires `GEMINI_API_KEY`, `AZURE_TRANSCRIPTION_ENDPOINT`, and `AZURE_TRANSCRIPTION_API_KEY`.
+- **[regression_cc_default.py](regression_cc_default.py)**: Bare `-cc`: transcribes with `mai-transcribe-2.5`, reads on-screen context from the video and corrects with `gemini-4-carbon`. Requires `GEMINI_API_KEY`, `AZURE_TRANSCRIPTION_ENDPOINT`, and `AZURE_TRANSCRIPTION_API_KEY`.
 
   ```bash
   uv run --extra all python scripts/regression/regression_cc_default.py
@@ -64,7 +62,7 @@ These scripts test the complete WCAG 2.1 Level AA / Section 508 corrected SRT. E
   uv run --extra all python scripts/regression/regression_cc_youtube.py
   ```
 
-- **[regression_cc_stt.py](regression_cc_stt.py)**: Transcribes with GCP Chirp 3 (`-t gcp-chirp3`) and corrects that SRT in the same run. Requires `GOOGLE_CLOUD_PROJECT` and `GEMINI_API_KEY`.
+- **[regression_cc_stt.py](regression_cc_stt.py)**: Transcribes with Gemini 3.5 Transcribe (`-t gemini-3.5-transcribe`) and corrects that SRT in the same run. Requires `GEMINI_API_KEY`.
 
   ```bash
   uv run --extra all python scripts/regression/regression_cc_stt.py
@@ -108,12 +106,12 @@ uv run --extra gcp --extra aws python scripts/regression/regression_gcp_tts.py
 # AWS Polly TTS
 uv run --extra aws python scripts/regression/regression_aws_polly.py
 
-# Corrected captions — default (mai-transcribe-2 + gemini-4-carbon)
+# Corrected captions — default (mai-transcribe-2.5 + gemini-4-carbon)
 uv run --extra all python scripts/regression/regression_cc_default.py
 
 # Corrected captions — YouTube SRT
 uv run --extra all python scripts/regression/regression_cc_youtube.py
 
-# Corrected captions — GCP Chirp 3 STT SRT
+# Corrected captions — Gemini Transcribe STT SRT
 uv run --extra all python scripts/regression/regression_cc_stt.py
 ```
