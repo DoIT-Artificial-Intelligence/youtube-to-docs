@@ -44,8 +44,6 @@ MODELS = [
     "cohere-transcribe-2.0",
     "nvidia-nemotron-3.5-transcribe",
     "gemini-3.5-transcribe",
-    "gemini-3.5-flash-lite",
-    "gemini-4-carbon",
     "aws-transcribe",
     "nvidia-parakeet-tdt-0.6b-v2",
 ]

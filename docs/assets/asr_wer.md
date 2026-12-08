@@ -7,6 +7,4 @@ Measured on 2026-12-08.
 | `mai-transcribe-2.5` | 2.11% | 43.4 s | 205× | $0.25 |
 | `gemini-3.5-transcribe` | 2.41% | 330.1 s | 27× | $0.83 |
 | `nvidia-parakeet-tdt-0.6b-v2` | 4.05% | 108.7 s | 82× | $0.000 |
-| `gemini-3.5-flash-lite` | failed | failed | – | – |
-| `gemini-4-carbon` | failed | failed | – | – |
 | `aws-transcribe` | failed | failed | – | – |

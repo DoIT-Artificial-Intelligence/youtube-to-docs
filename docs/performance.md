@@ -5,7 +5,7 @@
 Word Error Rate (WER), speed, and cost across the speech-to-text models supported by `-t`. The test uses the [`distil-whisper/tedlium-long-form`](https://huggingface.co/datasets/distil-whisper/tedlium-long-form) test split on Hugging Face: 11 full TED talks totaling 2.47 hours (8,905 seconds) of audio.
 
 - **WER** is corpus-level Word Error Rate across all 11 talks using Open ASR Leaderboard normalization (`whisper-normalizer` + `jiwer`). Lower is better.
-- **Time** is total wall-clock time across all 11 talks (including local FLAC conversion and API upload/polling). *failed* means the call failed or the provider wasn't configured (e.g. expired AWS SSO token, or an LLM returning an empty SRT on a 20-minute talk).
+- **Time** is total wall-clock time across all 11 talks (including local FLAC conversion and API upload/polling). *failed* means the call failed or the provider wasn't configured (e.g. expired AWS SSO token).
 - **Speed (RTFx)** is total audio duration divided by wall-clock time. Higher is faster.
 - **Cost** is in USD, from the token/minute counts and the prices on the [Pricing](pricing.md) page. Self-hosted `cohere-transcribe-2.0` was measured via vLLM on 1× NVIDIA A100 40 GB (GCP `a2-highgpu-1g`) and shows `$0.000` (hourly GPU VM cost rather than per-minute API pricing); `nvidia-parakeet-tdt-0.6b-v2` is hosted free on `build.nvidia.com`.
 
