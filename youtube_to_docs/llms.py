@@ -1908,8 +1908,9 @@ def _transcribe_aws(
         srt_entries.append(f"{srt_counter}\n{seg_start} --> {seg_end}\n{seg_text}\n")
 
     srt_content = "\n".join(srt_entries)
+    tokens = minute_pseudo_tokens(duration_seconds)
 
-    return transcript_text, srt_content, 0, 0
+    return transcript_text, srt_content, tokens, tokens
 
 
 def build_summary_prompt(
