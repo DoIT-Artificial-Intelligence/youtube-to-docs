@@ -23,6 +23,13 @@ from youtube_to_docs.captions import (
     load_corrected_captions,
     process_corrected_captions,
 )
+from youtube_to_docs.cohere_transcribe import (
+    COHERE_TRANSCRIBE_MODEL,
+    CohereSetupError,
+    check_cohere_hardware,
+    check_cohere_server,
+    uses_local_cohere_server,
+)
 from youtube_to_docs.infographic import (
     build_infographic_prompt,
     generate_infographic,
@@ -102,10 +109,10 @@ from youtube_to_docs.video import (
 )
 from youtube_to_docs.video_understanding import parse_video_modes, process_from_video
 
-# `-t` without a value: Microsoft MAI-Transcribe-2 (word timestamps and
+# `-t` without a value: Microsoft MAI-Transcribe-2.5 (word timestamps and
 # diarization; needs AZURE_TRANSCRIPTION_ENDPOINT and
 # AZURE_TRANSCRIPTION_API_KEY).
-TRANSCRIPT_DEFAULT = "mai-transcribe-2"
+TRANSCRIPT_DEFAULT = "mai-transcribe-2.5"
 
 # `-cc` without a value: correct the default STT transcript (word timestamps
 # and diarization) with Gemini's strongest model.
@@ -146,7 +153,7 @@ def main(args_list: list[str] | None = None) -> "MemoryStorage | None":
     local_temp_dir = tempfile.mkdtemp(prefix="ytd_temp_")
     try:
         return _main_impl(args_list, local_temp_dir=local_temp_dir)
-    except NemotronSetupError as e:
+    except (NemotronSetupError, CohereSetupError) as e:
         if args_list is not None:
             raise  # Called from the app or MCP server, which report errors.
         rprint(f"[red]{e}[/red]")
@@ -227,12 +234,13 @@ def _main_impl(
             f"Setting `-t` without a value defaults to `{TRANSCRIPT_DEFAULT}` "
             "(needs `AZURE_TRANSCRIPTION_ENDPOINT` and "
             "`AZURE_TRANSCRIPTION_API_KEY`). \n"
-            "Or pass an AI model name (e.g. `mai-transcribe-2`, "
+            "Or pass an AI model name (e.g. `mai-transcribe-2.5`, "
             "`gemini-3.5-transcribe`, `gemini-4-carbon`, "
-            "`gemini-3.5-flash-lite`, `gcp-chirp3`, `aws-transcribe`, "
-            "`nvidia-parakeet-tdt-0.6b-v2`, `nvidia-nemotron-3.5-transcribe`) "
+            "`gemini-3.5-flash-lite`, `aws-transcribe`, "
+            "`nvidia-parakeet-tdt-0.6b-v2`, `nvidia-nemotron-3.5-transcribe`, "
+            "`cohere-transcribe-2.0`) "
             "to perform STT on extracted audio. \n"
-            "`mai-transcribe-2` is Microsoft's STT model on Azure Speech, with "
+            "`mai-transcribe-2.5` is Microsoft's STT model on Azure Speech, with "
             "word timestamps and speaker labels. It needs "
             "`AZURE_TRANSCRIPTION_ENDPOINT` and `AZURE_TRANSCRIPTION_API_KEY`. \n"
             "`gemini-3.5-transcribe` is Google's dedicated STT model: it returns "
@@ -241,8 +249,6 @@ def _main_impl(
             "When `-cc` corrects an STT transcript (by default "
             f"`{TRANSCRIPT_DEFAULT}`), that model is the default instead, so it "
             "is transcribed in the same run. \n"
-            "For `gcp-` models (Cloud Speech-to-Text V2), `GOOGLE_CLOUD_PROJECT` "
-            "is required and `YTD_GCS_BUCKET_NAME` is optional/recommended. \n"
             "For `aws-transcribe`, `YTD_S3_BUCKET_NAME` is required. \n"
             "For `nvidia-` speech models (free, English), `NVIDIA_API_KEY` and the "
             "`nvidia` extra are required. \n"
@@ -250,7 +256,11 @@ def _main_impl(
             "GPU through a vLLM server, with word timestamps and speaker labels "
             "in 40 languages. It needs 80 GB for BF16, 48 GB for FP8, or a 32 GB "
             "Blackwell card for NVFP4. Set `NEMOTRON_TRANSCRIBE_URL` to use a "
-            "server on another machine."
+            "server on another machine. \n"
+            "`cohere-transcribe-2.0` runs Cohere's open 2B model on your own "
+            "GPU through a vLLM server, with word timestamps in 14 languages "
+            "(needs 12 GB+ GPU). Set `COHERE_TRANSCRIBE_URL` to use a server "
+            "on another machine."
         ),
     )
     parser.add_argument(
@@ -302,18 +312,19 @@ def _main_impl(
         "-i",
         "--infographic",
         nargs="?",
-        const="foundry-gpt-image-2.5-sunburst",
+        const="gemini-nano-banana-3",
         default=None,
         help=(
             "The image model to use for generating an infographic. "
             "If set as a flag without a value, defaults to "
-            "`foundry-gpt-image-2.5-sunburst` (needs `AZURE_FOUNDRY_ENDPOINT` "
-            "and `AZURE_FOUNDRY_API_KEY`). "
-            "e.g. `gemini-nano-banana-2.1`, `gemini-3-pro-image` or "
+            "`gemini-nano-banana-3`. "
+            "e.g. `gemini-nano-banana-3`, `gemini-nano-banana-2.1`, "
+            "`gemini-3-pro-image`, `foundry-gpt-image-2.5-sunburst` (needs "
+            "`AZURE_FOUNDRY_ENDPOINT` and `AZURE_FOUNDRY_API_KEY`), or "
             "`mai-image-2.7` (needs `AZURE_IMAGE_ENDPOINT` and "
             "`AZURE_IMAGE_API_KEY`). "
             "Can be a comma-separated list to generate one infographic per model "
-            "(e.g. `gemini-nano-banana-2.1,gemini-3-pro-image`)."
+            "(e.g. `gemini-nano-banana-3,gemini-3-pro-image`)."
         ),
     )
     parser.add_argument(
@@ -441,7 +452,7 @@ def _main_impl(
             "(e.g. `-cc gemini-4-carbon-youtube`).\n"
             "  - Any transcript model name → correct the SRT from that STT run, "
             "transcribing in the same run unless `-t` is set "
-            "(e.g. `-cc gemini-4-carbon-gcp-chirp3`).\n"
+            "(e.g. `-cc gemini-4-carbon-gemini-3.5-transcribe`).\n"
             "  - Omit source → the `-t` STT SRT, else the most recent AI SRT, "
             "else the YouTube SRT. \n\n"
             "Examples:\n"
@@ -534,6 +545,17 @@ def _main_impl(
         server_ok, server_message = check_nemotron_server()
         if not server_ok:
             raise NemotronSetupError(server_message)
+        rprint(f"[green]{server_message}[/green]")
+    if transcript_arg == COHERE_TRANSCRIBE_MODEL:
+        # Check the GPU and server before downloading anything.
+        if uses_local_cohere_server():
+            hardware_ok, hardware_message = check_cohere_hardware()
+            if not hardware_ok:
+                raise CohereSetupError(hardware_message)
+            rprint(f"[green]{hardware_message}[/green]")
+        server_ok, server_message = check_cohere_server()
+        if not server_ok:
+            raise CohereSetupError(server_message)
         rprint(f"[green]{server_message}[/green]")
     video_id_input = args.video_id
     outfile = args.outfile

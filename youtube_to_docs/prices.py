@@ -198,6 +198,14 @@ PRICES = {
             "input_cached": None,
         },
         {
+            "id": "gemini-nano-banana-3",
+            "vendor": "google",
+            "name": "Gemini Nano Banana 3",
+            "input": 1.5,
+            "output": 30.0,
+            "input_cached": None,
+        },
+        {
             "id": "gemini-nano-banana-2.1",
             "vendor": "google",
             "name": "Gemini Nano Banana 2.1",
@@ -211,17 +219,6 @@ PRICES = {
             "name": "Gemini 3.1 Flash-Lite Image (Nano Banana 2 Lite)",
             "input": 0.25,
             "output": 30.0,
-            "input_cached": None,
-        },
-        {
-            "id": "chirp_3",
-            "vendor": "google",
-            "name": "GCP Chirp 3 (STT)*",
-            # $0.016 per minute ~ $0.96 per hour.
-            # 1M tokens ≈ 5000 minutes => $80.00
-            # Splitting cost 50/50 between input and output tokens for comparison.
-            "input": 40.0,
-            "output": 40.0,
             "input_cached": None,
         },
         {
@@ -244,6 +241,17 @@ PRICES = {
             # Splitting cost 50/50 between input and output tokens for comparison.
             "input": 60.0,
             "output": 60.0,
+            "input_cached": None,
+        },
+        {
+            "id": "mai-transcribe-2.5",
+            "vendor": "microsoft",
+            "name": "Microsoft MAI-Transcribe-2.5 (STT)*",
+            # $0.10 per hour => ~$0.001667 per minute (Azure Speech, Dec 2026).
+            # 1M tokens ≈ 5000 minutes => $8.333333
+            # Splitting cost 50/50 between input and output tokens for comparison.
+            "input": 4.166667,
+            "output": 4.166667,
             "input_cached": None,
         },
         {
@@ -306,6 +314,14 @@ PRICES = {
             "input_cached": None,
         },
         {
+            "id": "cohere-transcribe-2.0",
+            "vendor": "cohere",
+            "name": "Cohere Transcribe 2.0 (STT, open source)",
+            "input": 0,
+            "output": 0,
+            "input_cached": None,
+        },
+        {
             "id": "gcp-translate",
             "vendor": "google",
             "name": "GCP Cloud Translation*",
@@ -329,7 +345,6 @@ PRICES = {
         "claude-haiku-4-5": "claude-haiku-5.5",
         "nova-2-lite": "amazon-nova-2-lite",
         "nova-micro": "amazon-nova-micro",
-        "gcp-chirp3": "chirp_3",
         "aws-translate": "aws-translate",
         "gcp-translate": "gcp-translate",
         "claude-fable-5-2": "claude-fable-5.2",
@@ -339,6 +354,7 @@ PRICES = {
         "anthropic-5-fable": "claude-fable-5.2",
         "anthrophic-5-fable": "claude-fable-5.2",
         "nano-banana-2-lite": "gemini-3.1-flash-lite-image",
+        "nano-banana-3": "gemini-nano-banana-3",
         "nano-banana-2.1": "gemini-nano-banana-2.1",
         "gemini-3.1-flash-image": "gemini-nano-banana-2.1",
         "gemini-3.1-flash-lite": "gemini-3.5-flash-lite",

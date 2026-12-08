@@ -9,4 +9,5 @@ KNOWN_SRT_SOURCE_PREFIXES = (
     "nvidia-",
     "gemini-",
     "mai-transcribe",
+    "cohere-",
 )

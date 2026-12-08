@@ -67,14 +67,15 @@ Set the variables for the providers you use.
 | `YOUTUBE_DATA_API_KEY` | Video metadata, playlists and channels (YouTube Data API v3) |
 | `GEMINI_API_KEY` | Gemini and Gemma models (`gemini-…`, `gemma-…`), including `gemini-3.5-transcribe` and Gemini TTS |
 | `PROJECT_ID` | Vertex AI models (`vertex-…`). `VERTEX_LOCATION` sets the region (default `global` for newer Claude models, otherwise `us-east5`). |
-| `GOOGLE_CLOUD_PROJECT` | GCP Speech-to-Text (`-t gcp-chirp3`). `YTD_GCS_BUCKET_NAME` sets the bucket for temporary audio (default `youtube-to-docs`). |
+| `GOOGLE_CLOUD_PROJECT` | GCP Vertex AI, Cloud TTS, and Cloud Translation |
 | `AWS_BEARER_TOKEN_BEDROCK` | AWS Bedrock models (`bedrock-…`) |
 | `YTD_S3_BUCKET_NAME` | AWS Transcribe (`-t aws-transcribe`), for temporary audio |
 | `AZURE_FOUNDRY_ENDPOINT`, `AZURE_FOUNDRY_API_KEY` | Azure Foundry models (`foundry-…`) |
 | `AZURE_IMAGE_ENDPOINT`, `AZURE_IMAGE_API_KEY` | Microsoft MAI-Image (`-i mai-image-2.7`). The endpoint (e.g. `https://<resource>.services.ai.azure.com`) and key of a Foundry resource with MAI-Image. |
-| `AZURE_TRANSCRIPTION_ENDPOINT`, `AZURE_TRANSCRIPTION_API_KEY` | Microsoft MAI-Transcribe (`-t mai-transcribe-2`). The endpoint and key of an Azure Speech or Foundry resource in a [region that has MAI-Transcribe](https://learn.microsoft.com/azure/ai-services/speech-service/regions?tabs=llmspeech). |
+| `AZURE_TRANSCRIPTION_ENDPOINT`, `AZURE_TRANSCRIPTION_API_KEY` | Microsoft MAI-Transcribe (`-t mai-transcribe-2.5`). The endpoint and key of an Azure Speech or Foundry resource in a [region that has MAI-Transcribe](https://learn.microsoft.com/azure/ai-services/speech-service/regions?tabs=llmspeech). |
 | `NVIDIA_API_KEY` | Open models from the NVIDIA API catalog (`nvidia-…`). The key is free at [build.nvidia.com](https://build.nvidia.com/) and rate limited. LLMs need no extra; speech-to-text (`-t nvidia-parakeet-tdt-0.6b-v2`) needs the `nvidia` extra. |
 | `NEMOTRON_TRANSCRIBE_URL` | Optional. The vLLM server for `-t nvidia-nemotron-3.5-transcribe`, if it runs on another machine (default `http://127.0.0.1:8000/v1`). See [Running Nemotron 3.5 Transcribe](../scripts/nemotron_transcribe/README.md). |
+| `COHERE_TRANSCRIBE_URL` | Optional. The vLLM server for `-t cohere-transcribe-2.0`, if it runs on another machine (default `http://127.0.0.1:8000/v1`). See [Running Cohere Transcribe 2.0](../scripts/cohere_transcribe/README.md). |
 | `HF_TOKEN` | Saving to Hugging Face (`-o hf`) |
 | `YTD_CC_WORKERS` | Optional. Parallel `-cc` requests (default 6). Lower it if you hit rate limits. |
 
@@ -128,13 +129,13 @@ With no options, you get the transcript only. Add options for the outputs you wa
 | Option | What it does | Default |
 | :--- | :--- | :--- |
 | `-m`, `--model` | Speakers, Q&A, tags and summaries with an LLM. Comma-separate to compare models. | Bare: `gemini-3.5-flash-lite` |
-| `-t`, `--transcript` | Where the transcript comes from: `youtube`, or a speech-to-text model such as `mai-transcribe-2`, `gemini-3.5-transcribe`, `gcp-chirp3`, `aws-transcribe`, `nvidia-parakeet-tdt-0.6b-v2` or `nvidia-nemotron-3.5-transcribe`. | Omitted: `youtube`<br>Bare: `mai-transcribe-2` |
-| `-i`, `--infographic` | An infographic, with alt text, from an image model. Comma-separate for one per model. | Bare: `foundry-gpt-image-2.5-sunburst` |
+| `-t`, `--transcript` | Where the transcript comes from: `youtube`, or a speech-to-text model such as `mai-transcribe-2.5`, `gemini-3.5-transcribe`, `aws-transcribe`, `nvidia-parakeet-tdt-0.6b-v2`, `nvidia-nemotron-3.5-transcribe` or `cohere-transcribe-2.0`. | Omitted: `youtube`<br>Bare: `mai-transcribe-2.5` |
+| `-i`, `--infographic` | An infographic, with alt text, from an image model. Comma-separate for one per model. | Bare: `gemini-nano-banana-3` |
 | `--alt-text-model` | The LLM that writes the infographic alt text. | The `-m` model |
 | `--tts` | An audio summary. Format: `{model}-{voice}`, e.g. `gemini-3.8-flash-lite-tts-Kore`, `gcp-chirp3-Kore` or `aws-polly-Ruth`. | None |
 | `-cia`, `--combine-infographic-audio` | An MP4 that plays the audio summary over the infographic. Needs `-i` and `--tts`. | Off |
 | `-tr`, `--translate` | Translate every output. Format: `{model}-{language}`, e.g. `gemini-3.5-flash-lite-es`, `aws-translate-es` or `gcp-translate-french`. | None |
-| `-cc`, `--corrected-captions` | Corrected captions and audio description. See [Corrected captions and audio description](#corrected-captions-and-audio-description). | Bare: `gemini-4-carbon-mai-transcribe-2` |
+| `-cc`, `--corrected-captions` | Corrected captions and audio description. See [Corrected captions and audio description](#corrected-captions-and-audio-description). | Bare: `gemini-4-carbon-mai-transcribe-2.5` |
 | `-fv`, `--from-video` | Also make the summary, speakers and Q&A from the video itself with Gemini: `agentic`, `static` or `agentic,static`. | None |
 | `-nys`, `--no-youtube-summary` | With an AI transcript, skip the extra summary of the YouTube transcript. | Off |
 | `-a`, `--all` | Use a model suite for summary, TTS and infographic (and set `-nys`): `gemini-flash`, `gemini-pro`, `gemini-flash-pro-image`, `gcp-pro` or `anthropic-opus`. | None |
@@ -166,7 +167,7 @@ youtube-to-docs atmGAHYpf_c -m
 youtube-to-docs PLGKTTEqwhiHHWO-jdxM1KtzTbWo6h0Ycl -m gemini-3.5-flash-lite,vertex-claude-haiku-5-5
 ```
 
-**Transcribe the audio with the default STT model (`mai-transcribe-2`)** (word timestamps and speaker labels in the SRT):
+**Transcribe the audio with the default STT model (`mai-transcribe-2.5`)** (word timestamps and speaker labels in the SRT):
 
 ```bash
 youtube-to-docs atmGAHYpf_c -t -m
@@ -222,7 +223,7 @@ youtube-to-docs atmGAHYpf_c -pp '{"word count": ["apple", "banana"]}'
 youtube-to-docs VIDEO_ID -cc
 ```
 
-Without a value it uses `gemini-4-carbon-mai-transcribe-2`: the audio is transcribed with `mai-transcribe-2` (word timestamps and speaker diarization; needs `AZURE_TRANSCRIPTION_ENDPOINT` and `AZURE_TRANSCRIPTION_API_KEY`) unless `-t` is set, and `gemini-4-carbon` reads on-screen context from the video, corrects the captions and describes the visual information. A 3-hour meeting takes about 20 minutes and roughly $3 in API calls.
+Without a value it uses `gemini-4-carbon-mai-transcribe-2.5`: the audio is transcribed with `mai-transcribe-2.5` (word timestamps and speaker diarization; needs `AZURE_TRANSCRIPTION_ENDPOINT` and `AZURE_TRANSCRIPTION_API_KEY`) unless `-t` is set, and `gemini-4-carbon` reads on-screen context from the video, corrects the captions and describes the visual information. A 3-hour meeting takes about 20 minutes and roughly $3 in API calls.
 
 Other ways to run it:
 
@@ -230,8 +231,8 @@ Other ways to run it:
 # Correct the YouTube captions instead of transcribing
 youtube-to-docs VIDEO_ID -cc gemini-4-carbon-youtube
 
-# Correct a GCP Chirp 3 transcript with a cheaper model
-youtube-to-docs VIDEO_ID -t gcp-chirp3 -cc gemini-3.5-flash-lite-gcp-chirp3
+# Correct a Gemini Transcribe transcript with a cheaper model
+youtube-to-docs VIDEO_ID -t gemini-3.5-transcribe -cc gemini-3.5-flash-lite-gemini-3.5-transcribe
 ```
 
 ### Outputs
@@ -257,7 +258,7 @@ youtube-to-docs VIDEO_ID -t gcp-chirp3 -cc gemini-3.5-flash-lite-gcp-chirp3
 4. **Layout.** The corrected words are re-segmented into captions of at most two lines of 42 characters, 1–7 seconds long, broken at sentence and clause boundaries (not inside names or after articles). `[Name]` labels mark every change of speaker, crosstalk is placed at the nearest sentence break, quick exchanges share a two-line caption, and captions never overlap.
 5. **Audio description.** The video is downloaded and scanned for scene changes (new slides, changes of shot); the model looks at the frame at each change with the dialogue around it and writes a short spoken version and a full description of what isn't said aloud: slide titles, key on-screen text, the main figures in charts and tables, votes and video clips. Standard audio description is spoken only in pauses, so the short versions are fitted into pauses while their visual is on screen (most important first, shortened if needed), narrated with `--tts` (default `gemini-3.8-flash-tts-Kore`) and mixed in with the programme audio lowered. Nothing is narrated over speech; the extended track and the descriptive transcript carry every description.
 
-The captions are corrected after the speakers are found and before the other text outputs. So with `-cc`, the Q&A, summary, one-sentence summary, tags and chapters are written from the corrected captions, with real speaker names and corrected spellings, instead of the raw transcript. Their CSV columns and file names still say `from {transcript}` (e.g. `from mai-transcribe-2`). Outputs made before this change aren't regenerated: delete them to rebuild them from the corrected captions.
+The captions are corrected after the speakers are found and before the other text outputs. So with `-cc`, the Q&A, summary, one-sentence summary, tags and chapters are written from the corrected captions, with real speaker names and corrected spellings, instead of the raw transcript. Their CSV columns and file names still say `from {transcript}` (e.g. `from mai-transcribe-2.5`). Outputs made before this change aren't regenerated: delete them to rebuild them from the corrected captions.
 
 Audio description needs a Gemini model; with other models `-cc` produces the captions only.
 
@@ -267,7 +268,7 @@ The format is `-cc {model}` or `-cc {model}-{source}`.
 
 | Source | Behaviour | Example |
 | :--- | :--- | :--- |
-| STT model name | Corrects the SRT from that STT run, transcribing it in the same run unless `-t` is set. | `-cc gemini-4-carbon-mai-transcribe-2` |
+| STT model name | Corrects the SRT from that STT run, transcribing it in the same run unless `-t` is set. | `-cc gemini-4-carbon-mai-transcribe-2.5` |
 | `youtube` | Corrects the YouTube SRT, using any STT SRT for the video as the second transcript. | `-cc gemini-4-carbon-youtube` |
 | Omitted | Corrects the `-t` STT SRT, else the most recent AI SRT, else the YouTube SRT. | `-cc gemini-4-carbon` |
 

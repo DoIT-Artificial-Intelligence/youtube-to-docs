@@ -1,7 +1,7 @@
 """
 Regression test for --corrected-captions (default).
 
-Runs bare `-cc`: transcribes with mai-transcribe-2 (word timestamps
+Runs bare `-cc`: transcribes with mai-transcribe-2.5 (word timestamps
 and diarization), extracts on-screen context from the video, and corrects
 the STT SRT with gemini-4-carbon against the YouTube captions.
 
@@ -54,7 +54,7 @@ def main() -> None:
         corrected_captions="default",
     )
     verify_corrected_captions(
-        out, "Corrected Captions File gemini-4-carbon from mai-transcribe-2"
+        out, "Corrected Captions File gemini-4-carbon from mai-transcribe-2.5"
     )
     print("\n=== SUCCESS ===")
 

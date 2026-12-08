@@ -170,16 +170,27 @@ class TestSetup(unittest.TestCase):
         )
 
     def test_provider_routing(self):
+        self.assertIsInstance(get_provider("mai-transcribe-2.5"), MaiTranscribeProvider)
         self.assertIsInstance(get_provider("mai-transcribe-2"), MaiTranscribeProvider)
 
     def test_pricing(self):
-        # $0.54 an hour.
+        # MAI-Transcribe-2.5: $0.10 an hour.
+        input_price, output_price = get_model_pricing("mai-transcribe-2.5")
+        assert input_price is not None and output_price is not None
+        cost = (200 * input_price + 200 * output_price) / 1_000_000 * 60
+        self.assertAlmostEqual(cost, 0.10, places=5)
+
+        # MAI-Transcribe-2: $0.54 an hour.
         input_price, output_price = get_model_pricing("mai-transcribe-2")
         assert input_price is not None and output_price is not None
         cost = (200 * input_price + 200 * output_price) / 1_000_000 * 60
         self.assertAlmostEqual(cost, 0.54)
 
     def test_corrected_captions_source(self):
+        self.assertEqual(
+            parse_corrected_captions_arg("gemini-4-carbon-mai-transcribe-2.5"),
+            ("gemini-4-carbon", "mai-transcribe-2.5"),
+        )
         self.assertEqual(
             parse_corrected_captions_arg("gemini-4-carbon-mai-transcribe-2"),
             ("gemini-4-carbon", "mai-transcribe-2"),

@@ -388,7 +388,7 @@
               </div>
               <div class="grid-col-12 tablet:grid-col-6">
                 <label class="usa-label" for="transcript_source">Transcript Source</label>
-                <input class="usa-input" id="transcript_source" name="transcript_source" type="text" placeholder="youtube (blank), default (mai-transcribe-2), or AI model name">
+                <input class="usa-input" id="transcript_source" name="transcript_source" type="text" placeholder="youtube (blank), default (mai-transcribe-2.5), or AI model name">
               </div>
             </div>
 
@@ -400,7 +400,7 @@
               </div>
               <div class="grid-col-12 tablet:grid-col-6">
                 <label class="usa-label" for="infographic_model">Infographic Model</label>
-                <input class="usa-input" id="infographic_model" name="infographic_model" type="text" list="infographic-options" placeholder="e.g. gemini-nano-banana-2.1">
+                <input class="usa-input" id="infographic_model" name="infographic_model" type="text" list="infographic-options" placeholder="e.g. gemini-nano-banana-3">
                 <datalist id="infographic-options"></datalist>
               </div>
             </div>
@@ -424,7 +424,7 @@
                 <datalist id="corrected-captions-options">
                   <option value="default"></option>
                   <option value="gemini-4-carbon-youtube"></option>
-                  <option value="gemini-3.5-flash-lite-mai-transcribe-2"></option>
+                  <option value="gemini-3.5-flash-lite-mai-transcribe-2.5"></option>
                 </datalist>
               </div>
               <div class="grid-col-12 tablet:grid-col-6">
@@ -548,6 +548,7 @@
   const INFOGRAPHIC_MODELS = [
     'foundry-gpt-image-2.5-sunburst',
     'gemini-3-pro-image',
+    'gemini-nano-banana-3',
     'gemini-nano-banana-2.1',
     'gemini-3.1-flash-lite-image',
     'foundry-gpt-image-2.5-flare',

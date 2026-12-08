@@ -61,6 +61,25 @@ uv run --extra all --with pillow scripts/performance/time_to_infographic.py mai-
 #### Output
 The output CSV has the columns `model`, `time (seconds)`, `total_cost`, `size` (width x height in pixels), `input_tokens`, `output_tokens` and `date (today)`, sorted by `time (seconds)`.
 
+### `asr_wer.py`
+
+This script benchmarks speech-to-text (ASR) models for Word Error Rate (WER), speed (RTFx), and cost on the [`distil-whisper/tedlium-long-form`](https://huggingface.co/datasets/distil-whisper/tedlium-long-form) test split (11 full TED talks, ~2.47 hours).
+
+#### Usage
+
+```bash
+uv run --extra all --with jiwer --with whisper-normalizer scripts/performance/asr_wer.py
+```
+
+To re-run or add specific models and upsert into `docs/assets/asr_wer.csv`:
+
+```bash
+uv run --extra all --with jiwer --with whisper-normalizer scripts/performance/asr_wer.py --models cohere-transcribe-2.0
+```
+
+#### Output
+Writes `docs/assets/asr_wer.csv` and `docs/assets/asr_wer.md` with columns `model`, `wer`, `time (seconds)`, `rtfx`, `total_cost`, `audio_seconds`, `clips`, and `date (today)`, sorted by `wer` ascending.
+
 ### `tables.py`
 
 Both scripts use `tables.py` to write the CSV results as the readable Markdown tables shown on the Performance page (formatted times, costs, token counts and image sizes). To rebuild the tables from the CSVs without re-running the benchmarks:

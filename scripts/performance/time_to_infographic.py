@@ -21,6 +21,7 @@ VIDEO_ID = "atmGAHYpf_c"
 SUMMARY_MODEL = "gemini-3.5-flash-lite"
 MODELS = [
     "gemini-3-pro-image",
+    "gemini-nano-banana-3",
     "gemini-nano-banana-2.1",
     "gemini-3.1-flash-lite-image",
     "foundry-gpt-image-2.5-sunburst",
