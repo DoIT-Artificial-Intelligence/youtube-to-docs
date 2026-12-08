@@ -312,19 +312,19 @@ def _main_impl(
         "-i",
         "--infographic",
         nargs="?",
-        const="foundry-gpt-image-2.5-sunburst",
+        const="gemini-nano-banana-3",
         default=None,
         help=(
             "The image model to use for generating an infographic. "
             "If set as a flag without a value, defaults to "
-            "`foundry-gpt-image-2.5-sunburst` (needs `AZURE_FOUNDRY_ENDPOINT` "
-            "and `AZURE_FOUNDRY_API_KEY`). "
+            "`gemini-nano-banana-3`. "
             "e.g. `gemini-nano-banana-3`, `gemini-nano-banana-2.1`, "
-            "`gemini-3-pro-image` or "
+            "`gemini-3-pro-image`, `foundry-gpt-image-2.5-sunburst` (needs "
+            "`AZURE_FOUNDRY_ENDPOINT` and `AZURE_FOUNDRY_API_KEY`), or "
             "`mai-image-2.7` (needs `AZURE_IMAGE_ENDPOINT` and "
             "`AZURE_IMAGE_API_KEY`). "
             "Can be a comma-separated list to generate one infographic per model "
-            "(e.g. `gemini-nano-banana-2.1,gemini-3-pro-image`)."
+            "(e.g. `gemini-nano-banana-3,gemini-3-pro-image`)."
         ),
     )
     parser.add_argument(
