@@ -112,7 +112,7 @@ from youtube_to_docs.video_understanding import parse_video_modes, process_from_
 # `-t` without a value: Microsoft MAI-Transcribe-2.5 (word timestamps and
 # diarization; needs AZURE_TRANSCRIPTION_ENDPOINT and
 # AZURE_TRANSCRIPTION_API_KEY).
-TRANSCRIPT_DEFAULT = "mai-transcribe-2.5"
+TRANSCRIPT_DEFAULT = "gemini-transcribe-1"
 
 # `-cc` without a value: correct the default STT transcript (word timestamps
 # and diarization) with Gemini's strongest model.
@@ -232,20 +232,20 @@ def _main_impl(
             "The transcript source to use. \n"
             "Omitting `-t` uses `youtube` to fetch existing YouTube transcripts. \n"
             f"Setting `-t` without a value defaults to `{TRANSCRIPT_DEFAULT}` "
-            "(needs `AZURE_TRANSCRIPTION_ENDPOINT` and "
-            "`AZURE_TRANSCRIPTION_API_KEY`). \n"
-            "Or pass an AI model name (e.g. `mai-transcribe-2.5`, "
-            "`gemini-3.5-transcribe`, `gemini-4-carbon`, "
+            "(needs `GEMINI_API_KEY`). \n"
+            "Or pass an AI model name (e.g. `gemini-transcribe-1`, "
+            "`gemini-3.5-transcribe`, `mai-transcribe-2.5`, `gemini-4-carbon`, "
             "`gemini-3.5-flash-lite`, `aws-transcribe`, "
             "`nvidia-parakeet-tdt-0.6b-v2`, `nvidia-nemotron-3.5-transcribe`, "
             "`cohere-transcribe-2.0`) "
             "to perform STT on extracted audio. \n"
+            "`gemini-transcribe-1` (and `gemini-3.5-transcribe`) are Google's "
+            "dedicated STT models: they return word-level timestamps and "
+            "speaker diarization, so the SRT carries real offsets and "
+            "`[Speaker N]` labels on speaker changes. \n"
             "`mai-transcribe-2.5` is Microsoft's STT model on Azure Speech, with "
             "word timestamps and speaker labels. It needs "
             "`AZURE_TRANSCRIPTION_ENDPOINT` and `AZURE_TRANSCRIPTION_API_KEY`. \n"
-            "`gemini-3.5-transcribe` is Google's dedicated STT model: it returns "
-            "word-level timestamps and speaker diarization, so the SRT carries real "
-            "offsets and `[Speaker N]` labels on speaker changes. \n"
             "When `-cc` corrects an STT transcript (by default "
             f"`{TRANSCRIPT_DEFAULT}`), that model is the default instead, so it "
             "is transcribed in the same run. \n"
@@ -396,9 +396,6 @@ def _main_impl(
             "and Infographic (`gemini-3-pro-image`). \n"
             "`gemini-flash-pro-image`: summarization (`gemini-3.5-flash-lite`), "
             "TTS (`gemini-3.8-flash-lite-tts-Kore`), "
-            "and Infographic (`gemini-3-pro-image`). \n"
-            "`gcp-pro`: summarization (`gemini-4-carbon`), "
-            "TTS (`gcp-chirp3`), "
             "and Infographic (`gemini-3-pro-image`). \n"
             "`anthropic-opus`: summarization (`claude-opus-5-5`), "
             "TTS (`aws-polly-Ruth`), "

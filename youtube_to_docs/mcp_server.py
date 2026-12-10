@@ -59,12 +59,13 @@ def process_video(
             environment variable.
         transcript_source: The transcript source to use. Omit (or 'youtube')
             to fetch existing YouTube transcripts. Pass 'default' to use the
-            default STT model ('mai-transcribe-2.5'), or provide an AI model name
-            (e.g., 'mai-transcribe-2.5', 'cohere-transcribe-2.0',
-            'gemini-3.5-transcribe', 'gemini-3.5-flash-lite') to perform STT on
-            extracted audio. 'mai-transcribe-2.5' (Microsoft, on Azure Speech; needs
-            AZURE_TRANSCRIPTION_ENDPOINT and AZURE_TRANSCRIPTION_API_KEY) and
-            'gemini-3.5-transcribe' (Google) return word-level timestamps plus
+            default STT model ('gemini-transcribe-1'), or provide an AI model name
+            (e.g., 'gemini-transcribe-1', 'mai-transcribe-2.5',
+            'cohere-transcribe-2.0', 'gemini-3.5-transcribe',
+            'gemini-3.5-flash-lite') to perform STT on extracted audio.
+            'gemini-transcribe-1' (Google) and 'mai-transcribe-2.5' (Microsoft,
+            on Azure Speech; needs AZURE_TRANSCRIPTION_ENDPOINT and
+            AZURE_TRANSCRIPTION_API_KEY) return word-level timestamps plus
             speaker diarization, so their SRT has real offsets and
             '[Speaker N]' labels. When corrected_captions corrects an STT
             transcript, that model is the default instead.
@@ -100,7 +101,7 @@ def process_video(
         combine_infographic_audio: If True, combines the infographic and audio summary
             into a video file. Requires both tts_model and infographic_model.
         all_suite: Shortcut to use a specific model suite for everything.
-            e.g., 'gemini-flash', 'gemini-pro', 'gemini-flash-pro-image', 'gcp-pro',
+            e.g., 'gemini-flash', 'gemini-pro', 'gemini-flash-pro-image',
             or 'anthropic-opus'.
         corrected_captions: Make the video accessible (WCAG 2.1 Level AA and
             Section 508): corrected captions (SRT in 'srt-files/', a
@@ -115,7 +116,7 @@ def process_video(
             writes an Able Player page in 'vtt-files/' for checking the WebVTT
             tracks. The Q&A, summary and tags are then written from the
             corrected captions. Use 'default' for the best results (gemini-4-carbon on a
-            mai-transcribe-2.5 transcript, transcribed in the same run), or
+            gemini-transcribe-1 transcript, transcribed in the same run), or
             `{model}` / `{model}-{source}` where source is 'youtube' or a
             transcript model name (e.g. 'gemini-4-carbon-youtube'). Takes about
             20 minutes for a 3-hour video.

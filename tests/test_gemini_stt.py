@@ -70,6 +70,7 @@ TWO_SPEAKER_PARTS = [
 
 class TestGeminiTranscribeDetection(unittest.TestCase):
     def test_dedicated_stt_models_detected(self):
+        self.assertTrue(is_gemini_transcribe_model("gemini-transcribe-1"))
         self.assertTrue(is_gemini_transcribe_model("gemini-3.5-transcribe"))
         self.assertTrue(is_gemini_transcribe_model("gemini-3.5-transcribe-live"))
 
@@ -290,6 +291,11 @@ class TestTranscribeGemini(unittest.TestCase):
 
 class TestGeminiTranscribePricing(unittest.TestCase):
     def test_pricing_is_listed(self):
+        input_price, output_price = llms.get_model_pricing("gemini-transcribe-1")
+
+        self.assertEqual(input_price, 1.25)
+        self.assertEqual(output_price, 7.5)
+
         input_price, output_price = llms.get_model_pricing("gemini-3.5-transcribe")
 
         self.assertEqual(input_price, 2.0)

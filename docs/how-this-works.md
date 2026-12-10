@@ -44,13 +44,13 @@ The entry point (`youtube_to_docs/main.py`) accepts:
 `-t` / `--transcript` chooses where the words come from:
 
 - **YouTube** (when `-t` is omitted): the video's existing captions, either uploaded or automatic. Automatic captions come from speech recognition, so they can contain errors, and they aren't always available straight away.
-- **Speech-to-text**: a bare `-t` (defaults to `mai-transcribe-2.5`) or an AI model name (e.g. `mai-transcribe-2.5`, `gemini-3.5-transcribe`, `aws-transcribe`, `nvidia-parakeet-tdt-0.6b-v2`, `nvidia-nemotron-3.5-transcribe`, `cohere-transcribe-2.0`) downloads the audio with `yt-dlp` and transcribes it again.
+- **Speech-to-text**: a bare `-t` (defaults to `gemini-transcribe-1`) or an AI model name (e.g. `gemini-transcribe-1`, `mai-transcribe-2.5`, `gemini-3.5-transcribe`, `aws-transcribe`, `nvidia-parakeet-tdt-0.6b-v2`, `nvidia-nemotron-3.5-transcribe`, `cohere-transcribe-2.0`) downloads the audio with `yt-dlp` and transcribes it again.
 
 Both give a plain-text transcript and an `.srt` file with timings. The SRT is used later to put timestamps on the Q&A and to make corrected captions.
 
 ??? info "Speech-to-text details"
 
-    - `gemini-3.5-transcribe` is Google's dedicated speech-to-text model. It's called with a transcription config that asks for word timestamps and speaker diarization, so the SRT is built from real word offsets rather than times the model guessed, with `[Speaker N]` labels on speaker changes. Audio over 15 MB is uploaded with the Gemini Files API and deleted afterwards. The API reports audio input tokens but not transcript output tokens, so the STT cost column covers the input side only.
+    - `gemini-transcribe-1` (and `gemini-3.5-transcribe`) are Google's dedicated speech-to-text models. They're called with a transcription config that asks for word timestamps and speaker diarization, so the SRT is built from real word offsets rather than times the model guessed, with `[Speaker N]` labels on speaker changes. Audio over 15 MB is uploaded with the Gemini Files API and deleted afterwards. `gemini-transcribe-1` reports both audio input and transcript output tokens; `gemini-3.5-transcribe` reports audio input tokens only.
     - Other Gemini models (e.g. `gemini-3.5-flash-lite`) can be prompted to transcribe too.
     - `aws-transcribe` needs `YTD_S3_BUCKET_NAME`.
     - `nvidia-parakeet-tdt-0.6b-v2` is NVIDIA's open Parakeet model, hosted free at [build.nvidia.com](https://build.nvidia.com/nvidia/parakeet-tdt-0_6b-v2). It needs `NVIDIA_API_KEY` and the `nvidia` extra. It's English only and fast: the audio is sent in one request, with no bucket, and the SRT is built from word timestamps. It doesn't label speakers.
@@ -96,7 +96,6 @@ The SRT is passed with the Q&A prompt as a *timing reference*, so each answer's 
 | `gemini-flash` | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `gemini-nano-banana-2.1` | `gemini-3.8-flash-lite-tts-Kore` |
 | `gemini-pro` | `gemini-4-carbon` | `gemini-4-carbon` | `gemini-3-pro-image` | `gemini-3.8-flash-tts-Kore` |
 | `gemini-flash-pro-image` | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `gemini-3-pro-image` | `gemini-3.8-flash-lite-tts-Kore` |
-| `gcp-pro` | `gemini-4-carbon` | `gemini-3.5-transcribe` | `gemini-3-pro-image` | `gcp-chirp3` |
 | `anthropic-opus` | `claude-opus-5-5` (Bedrock) | `aws-transcribe` | `gemini-3-pro-image` | `aws-polly-Ruth` |
 
 ### Video understanding (`--from-video`)
@@ -133,7 +132,7 @@ File names end in `({model}-{language})`, e.g. `(gcp-translate-es)`, to show how
 
 ## 5. Accessibility
 
-`-cc` / `--corrected-captions` makes the original video accessible under WCAG 2.1 Level AA and Section 508. Without a value it uses `gemini-4-carbon-mai-transcribe-2.5`: the audio is transcribed with `mai-transcribe-2.5` (unless `-t` is set) and the captions are corrected with `gemini-4-carbon`. The format is `{model}` or `{model}-{source}`, e.g. `gemini-4-carbon-youtube`.
+`-cc` / `--corrected-captions` makes the original video accessible under WCAG 2.1 Level AA and Section 508. Without a value it uses `gemini-4-carbon-gemini-transcribe-1`: the audio is transcribed with `gemini-transcribe-1` (unless `-t` is set) and the captions are corrected with `gemini-4-carbon`. The format is `{model}` or `{model}-{source}`, e.g. `gemini-4-carbon-youtube`.
 
 **Captions** (SRT in `srt-files/`, a plain-text transcript in `transcript-files/`, and WebVTT in `vtt-files/`):
 

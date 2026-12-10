@@ -43,6 +43,7 @@ MODELS = [
     "mai-transcribe-2",
     "cohere-transcribe-2.0",
     "nvidia-nemotron-3.5-transcribe",
+    "gemini-transcribe-1",
     "gemini-3.5-transcribe",
     "aws-transcribe",
     "nvidia-parakeet-tdt-0.6b-v2",

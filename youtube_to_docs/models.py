@@ -17,12 +17,6 @@ MODEL_SUITES = {
         "infographic": "gemini-3-pro-image",
         "transcript": "gemini-3.5-flash-lite",
     },
-    "gcp-pro": {
-        "model": "gemini-4-carbon",
-        "tts": "gcp-chirp3",
-        "infographic": "gemini-3-pro-image",
-        "transcript": "gemini-3.5-transcribe",
-    },
     "anthropic-opus": {
         "model": "claude-opus-5-5",
         "tts": "aws-polly-Ruth",
