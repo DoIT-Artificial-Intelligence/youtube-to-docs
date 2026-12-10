@@ -21,7 +21,7 @@ MODEL_SUITES = {
         "model": "gemini-4-carbon",
         "tts": "gcp-chirp3",
         "infographic": "gemini-3-pro-image",
-        "transcript": "gemini-3.5-transcribe",
+        "transcript": "gemini-transcribe-1",
     },
     "anthropic-opus": {
         "model": "claude-opus-5-5",

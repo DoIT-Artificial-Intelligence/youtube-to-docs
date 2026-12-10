@@ -94,6 +94,14 @@ PRICES = {
             "input_cached": 0.03,
         },
         {
+            "id": "gemini-transcribe-1",
+            "vendor": "google",
+            "name": "Gemini Transcribe 1 (STT)",
+            "input": 1.25,
+            "output": 7.5,
+            "input_cached": None,
+        },
+        {
             "id": "gemini-3.5-transcribe",
             "vendor": "google",
             "name": "Gemini 3.5 Transcribe (STT)",
