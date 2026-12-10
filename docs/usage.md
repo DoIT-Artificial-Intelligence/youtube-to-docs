@@ -138,7 +138,7 @@ With no options, you get the transcript only. Add options for the outputs you wa
 | `-cc`, `--corrected-captions` | Corrected captions and audio description. See [Corrected captions and audio description](#corrected-captions-and-audio-description). | Bare: `gemini-4-carbon-gemini-transcribe-1` |
 | `-fv`, `--from-video` | Also make the summary, speakers and Q&A from the video itself with Gemini: `agentic`, `static` or `agentic,static`. | None |
 | `-nys`, `--no-youtube-summary` | With an AI transcript, skip the extra summary of the YouTube transcript. | Off |
-| `-a`, `--all` | Use a model suite for summary, TTS and infographic (and set `-nys`): `gemini-flash`, `gemini-pro`, `gemini-flash-pro-image`, `gcp-pro` or `anthropic-opus`. | None |
+| `-a`, `--all` | Use a model suite for summary, TTS and infographic (and set `-nys`): `gemini-flash`, `gemini-pro`, `gemini-flash-pro-image` or `anthropic-opus`. | None |
 | `-pp`, `--post-process` | Extra columns from the transcript. Supports `word count`, e.g. `'{"word count": ["apple", "banana"]}'`. | None |
 | `-o`, `--outfile` | Where to save: a CSV path, `workspace` (`w`) or a Drive folder ID, `sharepoint` (`s`), `hf`, `memory` (`m`) or `none` (`n`). | `youtube-to-docs-artifacts/youtube-docs.csv` |
 | `--hugging-face-dataset` | The dataset for `-o hf`: a repo ID (`username/my-dataset`) or a name. | The playlist title |

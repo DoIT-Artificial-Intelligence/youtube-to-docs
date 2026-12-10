@@ -21,7 +21,6 @@ If this skill was run with arguments (`$ARGUMENTS`), take the URL from them, pic
 | "gemini", "gemini flash", "flash" | `gemini-3.5-flash-lite`  | `gemini-3.8-flash-lite-tts-Kore` | `gemini-nano-banana-2.1` | `gemini-flash` |
 | "gemini pro", "pro"           | `gemini-4-carbon`         | `gemini-3.8-flash-tts-Kore`      | `gemini-3-pro-image`     | `gemini-pro`   |
 | "aws"                         | `bedrock-nova-2-lite-v1` | `aws-polly-Ruth`                 | `gemini-3-pro-image`     | -              |
-| "gcp"                         | -                        | -                                | -                        | `gcp-pro`      |
 
 ## Workflows
 
@@ -44,7 +43,7 @@ The tool also writes multimodal alt text for each infographic with the summary m
 
 "Everything", "kitchen sink", "ks", "video summary".
 
-- `all_suite`: `'gemini-pro'` by default, `'gemini-flash'` if flash is mentioned, `'gcp-pro'` if gcp is mentioned
+- `all_suite`: `'gemini-pro'` by default, `'gemini-flash'` if flash is mentioned
 - `combine_infographic_audio=True`, `verbose=True`
 - Language: omit `translate` for English only. For another language, use its code (spanish → `es`, french → `fr`) in `translate='gemini-3.5-flash-lite-{lang}'`. If "aws translate" or "gcp translate" is mentioned, use `'aws-translate-{lang}'` or `'gcp-translate-{lang}'` instead.
 
@@ -95,7 +94,7 @@ Set `transcript_source='default'` (uses `gemini-transcribe-1`) or an explicit ST
 | `infographic_model`         | Image model(s) for infographics. Comma-separated for one infographic per model.                                     | `gemini-nano-banana-2.1`, `gemini-3-pro-image`                       |
 | `alt_text_model`            | Model for the infographic alt text. Defaults to the summary model.                                                  | `gemini-3.5-flash-lite`                                              |
 | `tts_model`                 | Text-to-speech model and voice.                                                                                     | `gemini-3.8-flash-lite-tts-Kore`, `gcp-chirp3-Kore`, `aws-polly-Ruth` |
-| `all_suite`                 | Model suite for everything.                                                                                         | `gemini-flash`, `gemini-pro`, `gemini-flash-pro-image`, `gcp-pro`    |
+| `all_suite`                 | Model suite for everything.                                                                                         | `gemini-flash`, `gemini-pro`, `gemini-flash-pro-image`, `anthropic-opus` |
 | `combine_infographic_audio` | Combine the infographic and audio summary into an MP4. Needs `tts_model` and `infographic_model`.                   | `True`                                                               |
 | `translate`                 | Translate all outputs: `{model}-{language}`, `aws-translate-{language}` or `gcp-translate-{language}`.              | `gemini-3.5-flash-lite-es`, `aws-translate-es`, `gcp-translate-es`   |
 | `corrected_captions`        | Make the video accessible (see above). `'default'` for the best, or `{model}` / `{model}-{source}`.                 | `default`, `gemini-4-carbon-youtube`                                  |

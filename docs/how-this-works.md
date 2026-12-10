@@ -96,7 +96,6 @@ The SRT is passed with the Q&A prompt as a *timing reference*, so each answer's 
 | `gemini-flash` | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `gemini-nano-banana-2.1` | `gemini-3.8-flash-lite-tts-Kore` |
 | `gemini-pro` | `gemini-4-carbon` | `gemini-4-carbon` | `gemini-3-pro-image` | `gemini-3.8-flash-tts-Kore` |
 | `gemini-flash-pro-image` | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `gemini-3-pro-image` | `gemini-3.8-flash-lite-tts-Kore` |
-| `gcp-pro` | `gemini-4-carbon` | `gemini-transcribe-1` | `gemini-3-pro-image` | `gcp-chirp3` |
 | `anthropic-opus` | `claude-opus-5-5` (Bedrock) | `aws-transcribe` | `gemini-3-pro-image` | `aws-polly-Ruth` |
 
 ### Video understanding (`--from-video`)
